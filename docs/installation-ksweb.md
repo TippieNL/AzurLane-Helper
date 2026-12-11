@@ -62,8 +62,31 @@ Otherwise anyone on the same Wi-Fi can try to log in to MySQL.
 
 ## 3. Web server configuration
 
-**Apache:** nothing to add if `AllowOverride All` is active for `htdocs`
-(the KSWEB default). Verify in step 6.
+**Apache:** the backend's `.htaccess` files do two jobs: they route
+`/api/...` to `index.php`, and they block web access to the internal folders
+(`config/`, `database/`, `storage/`, …). Apache only reads them when
+`mod_rewrite` is loaded and `AllowOverride` allows it for `htdocs`. Not every
+KSWEB install has that, so check it in step 6. If it is off:
+
+1. In KSWEB → Apache, open the configuration (`httpd.conf`) in the editor.
+2. Make sure this line exists and is not commented out (no `#` in front):
+   ```apache
+   LoadModule rewrite_module modules/mod_rewrite.so
+   ```
+   (Keep the module path that the other `LoadModule` lines in the file use.)
+3. In the `<Directory>` block for the htdocs folder (the folder named by
+   `DocumentRoot`), set:
+   ```apache
+   AllowOverride All
+   ```
+4. Save and restart Apache from KSWEB.
+
+Until this works, use `…/azurlane/index.php` as the backend URL (the app
+offers this itself when it detects the problem). The API works the same way.
+Log files stay private either way: they are `.php` files that send nothing
+when requested. But `install.sql`, `config.example.php` and the source files
+can be downloaded by anyone who can reach the server, so don't expose it beyond
+the phone until the checks in step 6 pass.
 
 **nginx:** add `deploy/nginx-azurlane.conf` inside the `server { }` block,
 adjusting `fastcgi_pass` to the value KSWEB already uses for PHP.
@@ -130,17 +153,21 @@ curl -H "Authorization: Bearer $T" $B/api/sync/status # 200
 
 # These must NOT return 200 (expect 403 or 404):
 curl -o /dev/null -w '%{http_code}\n' $B/database/install.sql
-curl -o /dev/null -w '%{http_code}\n' $B/storage/logs/
+curl -o /dev/null -w '%{http_code}\n' $B/storage/install.lock
 curl -o /dev/null -w '%{http_code}\n' $B/config.example.php
 ```
 
-If `install.sql` or the logs come back with 200, **stop**: the web server is
-not applying the protection rules (step 3). Don't expose the server until it
-does.
+(You can also open these URLs in the phone's browser.)
 
-If `/api/health` gives 404 but `/index.php/api/health` works, URL rewriting
-is off; every route also works as `$B/index.php/api/...` or
-`$B/index.php?route=/api/...`.
+If `install.sql` or `install.lock` come back with 200, **stop**: the web server
+is not applying the protection rules (step 3). Don't expose the server until it
+does. Don't test with the `storage/logs/` folder URL: it gives 403 whenever
+directory listing is off, even if the files inside are readable.
+
+If `/api/health` gives Apache's "404 Not Found" page but
+`$B/index.php/api/health` returns JSON, the web server is ignoring `.htaccess`
+(step 3). Every route also works as `$B/index.php/api/...` or
+`$B/index.php?route=/api/...` in the meantime.
 
 ## 7. Load the reference data (optional, recommended)
 

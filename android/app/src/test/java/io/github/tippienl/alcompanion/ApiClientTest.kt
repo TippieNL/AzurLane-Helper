@@ -73,6 +73,7 @@ class ApiClientTest {
 
         val request = server.takeRequest()
         assertEquals("Bearer $token", request.headers["Authorization"])
+        assertEquals(token, request.headers["X-API-Key"])
         assertEquals("/azurlane/api/ships", request.url.encodedPath)
         assertEquals("aya", request.url.queryParameter("search"))
         assertEquals("Elite", request.url.queryParameter("rarity"))
@@ -167,7 +168,9 @@ class ApiClientTest {
         server.enqueue(json(200, """{"success":true,"data":{"status":"ok","database":{"status":"ok","latency_ms":2}}}"""))
         val health = CompanionApi(client(token = "")).health()
         assertEquals("ok", health.status)
-        assertEquals(null, server.takeRequest().headers["Authorization"])
+        val request = server.takeRequest()
+        assertEquals(null, request.headers["Authorization"])
+        assertEquals(null, request.headers["X-API-Key"])
     }
 
     @Test
@@ -187,5 +190,29 @@ class ApiClientTest {
         server.close()
         val api = CompanionApi(ApiClient(connection = { ApiClient.Connection(url, token) }))
         expect<ApiException.Network> { api.health() }
+    }
+
+    @Test
+    fun answersAtOnlyAcceptsTheApiEnvelope() = runTest {
+        val client = client()
+        val base = server.url("/azurlane/index.php").toString()
+
+        server.enqueue(json(200, """{"success":true,"data":{"status":"ok"}}"""))
+        assertTrue(client.answersAt(base))
+        val request = server.takeRequest()
+        assertEquals("/azurlane/index.php/api/health", request.url.encodedPath)
+        assertEquals(null, request.headers["Authorization"])
+
+        server.enqueue(MockResponse.Builder().code(404).body("<html>Not Found</html>").build())
+        assertEquals(false, client.answersAt(base))
+        // A 200 that isn't the API (e.g. a web server's index page) doesn't count.
+        server.enqueue(MockResponse.Builder().code(200).body("<html>It works!</html>").build())
+        assertEquals(false, client.answersAt(base))
+        server.enqueue(json(200, """{"status":"ok"}"""))
+        assertEquals(false, client.answersAt(base))
+        assertEquals(false, client.answersAt("not a url"))
+
+        server.close()
+        assertEquals(false, client.answersAt(base))
     }
 }

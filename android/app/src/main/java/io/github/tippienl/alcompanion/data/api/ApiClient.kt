@@ -143,8 +143,36 @@ class ApiClient(
             .url(withQuery)
             .method(method, body)
             .header("Accept", "application/json")
-            .apply { if (auth) header("Authorization", "Bearer ${conn.token.trim()}") }
+            .apply {
+                if (auth) {
+                    val token = conn.token.trim()
+                    header("Authorization", "Bearer $token")
+                    // Apache with PHP as CGI/FastCGI drops Authorization unless the backend's
+                    // .htaccess passes it on, and some KSWEB setups ignore .htaccess. A custom
+                    // header always reaches PHP; the backend accepts either.
+                    header("X-API-Key", token)
+                }
+            }
             .build()
+    }
+
+    /**
+     * True when [baseUrl]/api/health answers with the API's own success envelope.
+     * Used to find a working URL when the saved one fails; sends no token.
+     */
+    suspend fun answersAt(baseUrl: String): Boolean = withContext(Dispatchers.IO) {
+        val url = "${baseUrl.trim().trimEnd('/')}/api/health".toHttpUrlOrNull() ?: return@withContext false
+        val request = Request.Builder().url(url).get().header("Accept", "application/json").build()
+        try {
+            http.newCall(request).execute().use { response ->
+                response.code == 200 && runCatching {
+                    json.parseToJsonElement(response.body.string())
+                        .jsonObject["success"]?.jsonPrimitive?.booleanOrNull == true
+                }.getOrDefault(false)
+            }
+        } catch (_: IOException) {
+            false
+        }
     }
 
     private fun <T> call(request: Request, handle: (Int, ByteArray) -> T): T {
@@ -192,7 +220,8 @@ class ApiClient(
         val shown = if (excerpt.isEmpty()) "" else " The server said: \"$excerpt\""
         val message = when {
             status == 404 ->
-                "HTTP 404: the API was not found at this URL. Check the backend URL (it should end with the API folder, e.g. /azurlane).$shown"
+                "HTTP 404: the API was not found at this URL. Check the backend URL (it should end with the API folder, e.g. /azurlane); " +
+                    "Settings → Test connection also checks whether the web server is ignoring .htaccess.$shown"
             status == 411 -> "HTTP 411: the web server requires a Content-Length header.$shown"
             status in 500..599 && excerpt.isEmpty() ->
                 "HTTP $status with an empty response: PHP stopped before the API could answer. Usual causes: " +

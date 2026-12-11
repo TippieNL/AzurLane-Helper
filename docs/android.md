@@ -108,10 +108,11 @@ and no Retrofit: `AppContainer` wires everything by hand.
 
 | Suite | What it checks | Needs |
 |---|---|---|
-| `ApiClientTest` | Envelope decoding, auth header, query building, error mapping (validation details, 401, non-API 404, non-JSON 200, unreachable server), empty-body POST | nothing (local mock server) |
+| `ApiClientTest` | Envelope decoding, auth headers, query building, error mapping (validation details, 401, non-API 404, non-JSON 200, unreachable server), empty-body POST, the `…/index.php` probe | nothing (local mock server) |
 | `LogicTest` | URL normalisation, form validation and payloads, stats parsing, CSV/JSON detection, fleet payload rules | nothing |
 | `BackendContractTest` | Every endpoint the app uses, decoded with the app's models against a **real** backend; create → equip → fleet → delete round trip; import previews | backend + token |
 | `AppSmokeTest` | Robolectric: renders the real app against a real backend and walks through every tab, ship/equipment/fleet details and edit forms | backend + token |
+| `IndexPhpFallbackTest` | Robolectric: a mock Apache that ignores `.htaccess` (web server 404 for `/api/…`, no `Authorization` header reaching PHP); Settings must offer `…/index.php`, save it and authenticate | nothing (local mock server) |
 
 The last two are skipped unless you point them at a backend. They create only
 uniquely named records and delete them again; imports are dry runs.
@@ -154,7 +155,7 @@ Unknown fields are ignored, so a newer backend doesn't break an older app.
 | *The backend needs PHP 8.0 or newer* | Switch KSWEB to a PHP 8.x version (or update KSWEB). |
 | *HTTP 500 with an empty response* | PHP crashed before the API could answer (older backend version without the two checks above, or a server problem). The web server's PHP error log in KSWEB names the file and line. Also open `<URL>/api/health` in the phone's browser. |
 | *HTTP 500 from the web server, not from the API* | The quoted text comes from the web server itself (e.g. PHP/FastCGI not running, an invalid rewrite rule). |
-| *HTTP 404: the API was not found at this URL* | The URL must point at the folder that contains `index.php` (e.g. `/azurlane`), without `/api`. |
+| *HTTP 404: the API was not found at this URL* | The URL must point at the folder that contains `index.php` (e.g. `/azurlane`), without `/api`. If the quoted text is Apache's *"The requested URL was not found on this server"* while `<URL>/install.php` does open, the web server ignores the backend's `.htaccess`. **Test connection** then offers `…/azurlane/index.php`, which works without it. Fix the web server as well ([installation-ksweb.md](installation-ksweb.md), step 3): without `.htaccess` the folder protection is off. |
 | *The backend rejected the API token* | Token mistyped, revoked or expired. Create a new one (section 2). |
 | *This token is not allowed to do that* | `read` token used for an edit, or a `write` token for an admin function. |
 | *HTTP …, but the response is not API JSON* | The URL points at a web page, not the API (often KSWEB's start page). |

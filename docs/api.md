@@ -62,7 +62,8 @@ Error:
 ```
 
 Every response carries `X-Request-Id`; the same id appears in
-`storage/logs/app-YYYY-MM-DD.log`.
+`storage/logs/app-YYYY-MM-DD.log.php` (JSON lines after a one-line PHP guard
+that keeps the file private; read it with `tail -n +2`).
 
 ### Error codes
 

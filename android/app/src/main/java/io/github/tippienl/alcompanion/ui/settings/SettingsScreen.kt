@@ -22,6 +22,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -34,6 +35,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -97,6 +99,8 @@ data class SettingsState(
     val dirty: Boolean = false,
     val busy: String? = null,
     val test: LoadState<ConnectionReport>? = null,
+    /** A URL where the API does answer, found after the saved one gave a web server 404. */
+    val suggestedUrl: String? = null,
     val database: LoadState<DatabaseStatus>? = null,
     val message: String? = null,
     val error: LoadState.Error? = null,
@@ -122,7 +126,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
-    fun setBaseUrl(value: String) = _state.update { it.copy(baseUrl = value.trim(), dirty = true, test = null) }
+    fun setBaseUrl(value: String) = _state.update { it.copy(baseUrl = value.trim(), dirty = true, test = null, suggestedUrl = null) }
     fun setToken(value: String) {
         // The field reports its initial empty value too; that is not an edit.
         if (value.trim() == _state.value.token) return
@@ -164,7 +168,8 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     fun testConnection() {
         viewModelScope.launch {
-            _state.update { it.copy(test = LoadState.Loading, error = null) }
+            _state.update { it.copy(test = LoadState.Loading, error = null, suggestedUrl = null) }
+            var suggestion: String? = null
             val result = try {
                 val health = container.api.health()
                 var authProblem: String? = null
@@ -181,10 +186,29 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                if (e is ApiException.Http && e.code == "http_404") suggestion = indexPhpFallback()
                 e.toErrorState()
             }
-            _state.update { it.copy(test = result) }
+            _state.update { it.copy(test = result, suggestedUrl = suggestion) }
         }
+    }
+
+    /**
+     * A web server 404 for /api/health usually means the server ignores the
+     * backend's .htaccess (no URL rewriting). The front controller still answers
+     * at …/index.php/api/…, so offer that URL when it works.
+     */
+    private suspend fun indexPhpFallback(): String? {
+        val base = container.settingsStore.current().baseUrl.trimEnd('/')
+        if (base.isEmpty() || base.endsWith("/index.php")) return null
+        val candidate = "$base/index.php"
+        return candidate.takeIf { container.apiClient.answersAt(it) }
+    }
+
+    fun useSuggestedUrl() {
+        val url = _state.value.suggestedUrl ?: return
+        _state.update { it.copy(baseUrl = url, suggestedUrl = null, dirty = true) }
+        save()
     }
 
     fun setRefreshOnOpen(enabled: Boolean) {
@@ -314,6 +338,9 @@ fun SettingsScreen() {
                     OutlinedButton(onClick = vm::testConnection, enabled = state.busy == null && !state.dirty) { Text("Test connection") }
                 }
                 ConnectionTestResult(state.test)
+                state.suggestedUrl?.let { url ->
+                    IndexPhpSuggestion(url, enabled = state.busy == null, onUse = vm::useSuggestedUrl)
+                }
             }
 
             SectionCard(title = "Synchronisation") {
@@ -383,6 +410,24 @@ fun SettingsScreen() {
             onConfirm = { confirmSync = false; vm.syncReference(force = true) },
             onDismiss = { confirmSync = false },
         )
+    }
+}
+
+@Composable
+private fun IndexPhpSuggestion(url: String, enabled: Boolean, onUse: () -> Unit) {
+    Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.medium) {
+        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("The API does answer at", style = MaterialTheme.typography.labelMedium)
+            Text(url, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+            Text(
+                "The web server ignores the backend's .htaccess file, so short /api/… addresses don't work. " +
+                    "This URL works without it. The .htaccess protection rules are off too: before making the " +
+                    "server reachable from other devices, enable mod_rewrite and AllowOverride All in KSWEB's " +
+                    "Apache settings (docs/installation-ksweb.md, step 3).",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Button(onClick = onUse, enabled = enabled) { Text("Use this URL") }
+        }
     }
 }
 
