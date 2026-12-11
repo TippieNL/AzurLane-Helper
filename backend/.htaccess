@@ -1,0 +1,44 @@
+# =============================================================================
+# Azur Lane Companion API — Apache (KSWEB) configuration
+#
+# Works from any sub-directory (e.g. htdocs/azurlane/). Requires mod_rewrite and
+# "AllowOverride All" (or at least FileInfo + AuthConfig + Indexes) for this
+# directory. Without mod_rewrite the API is still reachable as
+#   /azurlane/index.php/api/health   or   /azurlane/index.php?route=/api/health
+# =============================================================================
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Uncomment and adjust if the backend is served through an Apache "Alias".
+    # RewriteBase /azurlane/
+
+    # Pass the Authorization header to PHP (lost under CGI/FastCGI otherwise).
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Never serve internal directories or dotfiles.
+    RewriteRule ^(config|core|controllers|models|repositories|services|middleware|routes|storage|database)(/|$) - [F,L]
+    RewriteRule (^|/)\. - [F,L]
+
+    # Every /api/... request goes to the front controller.
+    RewriteRule ^api(/.*)?$ index.php [QSA,L]
+</IfModule>
+
+# Block configuration templates, SQL, logs and documentation files.
+<FilesMatch "(\.(sql|log|lock|md|dist)|config\.example\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+</IfModule>
