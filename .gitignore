@@ -12,3 +12,19 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Android build output and machine-specific files
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+*.apk
+*.aab
+*.idsig
+
+# Signing keys: never commit (release signing reads them from environment variables).
+*.jks
+*.keystore
+*.p12

@@ -14,7 +14,7 @@ Android's normal screen-capture permission.
 | Phase | Scope | Status |
 |---|---|---|
 | **1** | PHP/MySQL REST backend: schema, auth, ships, equipment, fleets, import/export, reference data, health | **Done, tested** |
-| 2 | Android app (Kotlin, Jetpack Compose, Material 3, Android 10+) | Not started |
+| **2** | Android app (Kotlin, Jetpack Compose, Material 3, Android 10+): dashboard, ships, equipment, fleets, import, settings | **Done, tested** |
 | 3 | OCR import (MediaProjection + ML Kit, confidence scores, manual correction) | Not started |
 | 4 | Read-only MCP server for Claude over HTTPS | Not started |
 | 5 | Analysis and recommendations | Not started |
@@ -39,6 +39,13 @@ backend/                 PHP 8.0+ API (copy this folder to the web server)
 ├── routes/api.php       route table with auth scopes
 ├── database/install.sql schema (idempotent)
 └── storage/logs/        JSON-lines logs (not web-accessible)
+android/                 Android app (Gradle project, see docs/android.md)
+└── app/src/main/java/io/github/tippienl/alcompanion/
+    ├── data/api/        REST client (OkHttp), DTOs mirroring the API JSON
+    ├── data/settings/   DataStore settings, Keystore-encrypted token
+    ├── data/cache/      last dashboard snapshot (offline view)
+    └── ui/              Compose screens: dashboard, ships, equipment,
+                         fleets, importer, settings, common components
 deploy/                  verified nginx and lighttpd snippets
 docs/                    API reference, install, import formats, remote access
 tests/backend/           HTTP integration test suite + reference fixture
@@ -54,9 +61,14 @@ tests/backend/           HTTP integration test suite + reference fixture
 
 Full guide for the phone: [docs/installation-ksweb.md](docs/installation-ksweb.md).
 
+Then install the app, create a `write` token for it and enter the URL and
+token under Settings: [docs/android.md](docs/android.md).
+
 ## Documentation
 
 - [docs/api.md](docs/api.md): every endpoint, fields, filters, errors, examples
+- [docs/android.md](docs/android.md): app install, first start, screens,
+  security, building a signed APK, tests, model consistency, troubleshooting
 - [docs/import-formats.md](docs/import-formats.md): backup JSON, CSV columns,
   which third-party trackers can be imported (and why others can't)
 - [docs/installation-ksweb.md](docs/installation-ksweb.md): KSWEB setup,
@@ -108,26 +120,32 @@ Full guide for the phone: [docs/installation-ksweb.md](docs/installation-ksweb.m
   `read < write < admin`. Claude will only ever get a `read` token.
 - No external PHP dependencies (no Composer); runs on stock KSWEB PHP.
 
-## Data model notes for the Android app (Phase 2)
+## Data model notes for API clients
 
-The app should mirror the API's JSON, not the database:
+The Android app mirrors the API's JSON, not the database:
 
 - Enumerations come from `GET /api/reference/enums`; don't hard-code them.
 - `id` is the local database id; `game_id` is the reference id and may be null.
 - Booleans are JSON booleans; timestamps are UTC ISO-8601 (`…Z`).
 - `ocr_confidence` (0–1) and `source` (`manual`/`import`/`ocr`) exist on ships
   and equipment for Phase 3.
-- PUT/PATCH are partial updates; send only changed fields.
+- PUT/PATCH are partial updates: omitted fields keep their value.
 
 ## Tests
 
-`tests/backend/ApiIntegrationTest.php`: 62 end-to-end checks over HTTP
+**Backend:** `tests/backend/ApiIntegrationTest.php`: 62 end-to-end checks over HTTP
 (auth and scopes, validation, game rules, loadouts, fleets, imports including a
 real Fleet Tech Tracker CSV, backup round trip, CSV export, limits, routing
 fallbacks, file protection). Verified on Apache + mod_php, nginx + PHP-FPM and
 lighttpd + php-cgi with PHP 8.3 and MariaDB 10.11. **Destructive: run it
 against a test installation only.** See
 [docs/installation-ksweb.md](docs/installation-ksweb.md#10-running-the-automated-tests).
+
+**Android:** `cd android && ./gradlew testDebugUnitTest`: API client and form
+logic unit tests, plus a contract test (every endpoint decoded with the app's
+models) and a Robolectric UI walk-through of all screens, both against a real
+backend when `ALC_TEST_URL`/`ALC_TEST_TOKEN` are set. See
+[docs/android.md](docs/android.md#6-tests).
 
 ## Licence notes
 

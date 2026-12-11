@@ -123,8 +123,8 @@ final class CollectionRepository extends BaseRepository
             'stacks' => (int) ($row['stacks'] ?? 0),
             'total' => (int) ($row['total'] ?? 0),
             'equipped' => $equipped,
-            'by_category' => $byCategory,
-            'by_rarity' => $byRarity,
+            'by_category' => (object) $byCategory,
+            'by_rarity' => (object) $byRarity,
             'last_updated' => Model::iso($row['last_updated'] ?? null),
         ];
     }
