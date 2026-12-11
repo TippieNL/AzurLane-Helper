@@ -183,21 +183,33 @@ class ApiClient(
         )
     }
 
+    /**
+     * An error that didn't come from the API itself (web server page, PHP crash).
+     * Shows what the server sent, because that usually names the real problem.
+     */
+    private fun nonApiError(status: Int, bytes: ByteArray): ApiException.Http {
+        val excerpt = bodyExcerpt(bytes)
+        val shown = if (excerpt.isEmpty()) "" else " The server said: \"$excerpt\""
+        val message = when {
+            status == 404 ->
+                "HTTP 404: the API was not found at this URL. Check the backend URL (it should end with the API folder, e.g. /azurlane).$shown"
+            status == 411 -> "HTTP 411: the web server requires a Content-Length header.$shown"
+            status in 500..599 && excerpt.isEmpty() ->
+                "HTTP $status with an empty response: PHP stopped before the API could answer. Usual causes: " +
+                    "a syntax error in config/config.php, PHP older than 8.0, or a broken web server rewrite rule. " +
+                    "The web server's PHP error log names the file and line."
+            status in 500..599 -> "HTTP $status from the web server, not from the API.$shown"
+            else -> "HTTP $status from the web server (not an API response).$shown"
+        }
+        return ApiException.Http(status, "http_$status", message)
+    }
+
     /** Builds the exception for a non-2xx response, using the API's error envelope when present. */
     private fun errorFrom(status: Int, bytes: ByteArray): ApiException {
         val error = runCatching {
             json.parseToJsonElement(bytes.decodeToString()).jsonObject["error"]?.jsonObject
         }.getOrNull()
-            ?: return ApiException.Http(
-                status,
-                "http_$status",
-                when (status) {
-                    404 -> "HTTP 404: the API was not found at this URL. Check the backend URL (it should end with the API folder, e.g. /azurlane)."
-                    411 -> "HTTP 411: the web server requires a Content-Length header."
-                    in 500..599 -> "HTTP $status: the web server reported an error."
-                    else -> "HTTP $status from the web server (not an API response)."
-                }
-            )
+            ?: return nonApiError(status, bytes)
 
         val fields = runCatching {
             error["details"]?.jsonObject?.get("fields")?.jsonObject?.mapValues { (_, v) ->
@@ -219,6 +231,17 @@ class ApiClient(
 
     companion object {
         private val JSON_MEDIA = "application/json; charset=utf-8".toMediaType()
+
+        /** First ~200 characters of a response as plain text (HTML tags removed). */
+        fun bodyExcerpt(bytes: ByteArray, max: Int = 200): String {
+            val text = bytes.copyOf(minOf(bytes.size, 8192)).decodeToString()
+                .replace(Regex("(?is)<(script|style)[^>]*>.*?</\\1>"), " ")
+                .replace(Regex("<[^>]*>"), " ")
+                .replace("&nbsp;", " ").replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+                .replace(Regex("\\s+"), " ")
+                .trim()
+            return if (text.length <= max) text else text.take(max).trimEnd() + "…"
+        }
 
         val JSON = Json {
             ignoreUnknownKeys = true

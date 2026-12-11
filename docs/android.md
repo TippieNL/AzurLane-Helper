@@ -5,7 +5,7 @@ talks only to your own backend's REST API; it never touches the game.
 
 ## 1. Install
 
-1. Copy `azurlane-companion-0.2.0.apk` to the phone and open it. Android asks
+1. Copy `azurlane-companion-<version>.apk` to the phone and open it. Android asks
    you to allow installs from that app (Files, browser, …): allow it once.
 2. Play Protect may warn about an unknown developer. That is expected for a
    self-built app that isn't on the Play Store. Choose *Install anyway*.
@@ -28,9 +28,9 @@ and is not affected.
    ```
 
 2. Open **Settings** and enter:
-   - **Backend URL**: `http://127.0.0.1:8080/azurlane` when KSWEB runs on the
-     same phone (the default). Use the folder that contains the API, not
-     `/api`.
+   - **Backend URL**: `http://127.0.0.1:<port>/azurlane` when KSWEB runs on
+     the same phone, with the port KSWEB shows for your web server (e.g. 8000
+     or 8080). Use the folder that contains the API, not `/api`.
    - **API token**: the `alc_…` token from step 1.
 3. Tap **Save & test**. You should see *Backend online*, the database latency
    and *Token: accepted*.
@@ -150,6 +150,10 @@ Unknown fields are ignored, so a newer backend doesn't break an older app.
 |---|---|
 | *Can't connect to 127.0.0.1:8080. Is the web server (KSWEB) running?* | Start KSWEB's web server and MySQL. Android may stop KSWEB in the background: exclude it from battery optimisation. |
 | *Plain HTTP is only allowed to 127.0.0.1 / localhost* | You entered `http://` with a LAN or public address. Use HTTPS (see [remote-access.md](remote-access.md)). |
+| *config/config.php has a PHP syntax error on line N* | Fix that line in `config/config.php` (often a missing comma, a missing `;` or curly "smart" quotes from the phone keyboard). Compare with `config.example.php`. |
+| *The backend needs PHP 8.0 or newer* | Switch KSWEB to a PHP 8.x version (or update KSWEB). |
+| *HTTP 500 with an empty response* | PHP crashed before the API could answer (older backend version without the two checks above, or a server problem). The web server's PHP error log in KSWEB names the file and line. Also open `<URL>/api/health` in the phone's browser. |
+| *HTTP 500 from the web server, not from the API* | The quoted text comes from the web server itself (e.g. PHP/FastCGI not running, an invalid rewrite rule). |
 | *HTTP 404: the API was not found at this URL* | The URL must point at the folder that contains `index.php` (e.g. `/azurlane`), without `/api`. |
 | *The backend rejected the API token* | Token mistyped, revoked or expired. Create a new one (section 2). |
 | *This token is not allowed to do that* | `read` token used for an edit, or a `write` token for an admin function. |

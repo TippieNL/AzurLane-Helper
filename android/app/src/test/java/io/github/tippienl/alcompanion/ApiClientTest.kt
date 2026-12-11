@@ -116,6 +116,41 @@ class ApiClientTest {
     }
 
     @Test
+    fun emptyServerErrorPointsAtTheLikelyCauses() = runTest {
+        // What PHP sends when it dies before the API runs (display_errors off).
+        server.enqueue(MockResponse.Builder().code(500).body("").build())
+        val e = expect<ApiException.Http> { CompanionApi(client()).health() }
+        assertEquals("http_500", e.code)
+        assertTrue(e.message!!.contains("config/config.php"))
+        assertTrue(e.message!!.contains("PHP older than 8.0"))
+    }
+
+    @Test
+    fun webServerErrorPageIsQuotedAsPlainText() = runTest {
+        server.enqueue(
+            MockResponse.Builder().code(500)
+                .body("<html><head><style>b{}</style><title>500</title></head><body><h1>500 Internal Server Error</h1><p>FastCGI backend not running</p></body></html>")
+                .build(),
+        )
+        val e = expect<ApiException.Http> { CompanionApi(client()).health() }
+        assertTrue(e.message!!.contains("\"500 500 Internal Server Error FastCGI backend not running\""))
+        assertTrue(!e.message!!.contains("<"))
+    }
+
+    @Test
+    fun apiServerErrorKeepsTheApiMessage() = runTest {
+        server.enqueue(
+            json(
+                500,
+                """{"success":false,"error":{"code":"server_not_configured","message":"config/config.php has a PHP syntax error on line 15."}}""",
+            ),
+        )
+        val e = expect<ApiException.Http> { CompanionApi(client()).health() }
+        assertEquals("server_not_configured", e.code)
+        assertEquals("config/config.php has a PHP syntax error on line 15.", e.message)
+    }
+
+    @Test
     fun successResponseThatIsNotApiJsonIsAProtocolError() = runTest {
         server.enqueue(MockResponse.Builder().code(200).body("<html>KSWEB default page</html>").build())
         expect<ApiException.Protocol> { CompanionApi(client()).health() }

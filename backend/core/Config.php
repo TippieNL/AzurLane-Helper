@@ -31,7 +31,20 @@ final class Config
             );
         }
 
-        $user = require $file;
+        try {
+            $user = require $file;
+        } catch (\ParseError $e) {
+            // Logged in full for the server owner; the client only gets the line
+            // number, because PHP's parse message can quote values (passwords).
+            error_log('[azurlane-companion] config/config.php: ' . $e->getMessage() . ' on line ' . $e->getLine());
+            throw new ConfigException(sprintf(
+                'config/config.php has a PHP syntax error on line %d. Check the commas, quotes and semicolons around that line (the PHP error log has the details).',
+                $e->getLine()
+            ));
+        } catch (\Throwable $e) {
+            error_log('[azurlane-companion] config/config.php: ' . $e->getMessage() . ' on line ' . $e->getLine());
+            throw new ConfigException(sprintf('config/config.php failed to load (error on line %d; see the PHP error log).', $e->getLine()));
+        }
         if (!is_array($user)) {
             throw new ConfigException('config/config.php must return an array.');
         }
