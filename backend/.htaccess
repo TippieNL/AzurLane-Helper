@@ -1,14 +1,19 @@
 # =============================================================================
 # Azur Lane Companion API — Apache (KSWEB) configuration
 #
-# Works from any sub-directory (e.g. htdocs/azurlane/). Requires mod_rewrite and
-# "AllowOverride All" (or at least FileInfo + AuthConfig + Indexes) for this
-# directory. Without mod_rewrite the API is still reachable as
+# Works from any sub-directory (e.g. htdocs/azurlane/). Needs mod_rewrite and
+# "AllowOverride All" (or at least FileInfo) for this directory.
+#
+# Apache answers HTTP 500 for every file in the folder when this file contains
+# a directive it doesn't allow, so it uses only FileInfo directives, each inside
+# <IfModule>. No Options, DirectoryIndex or Require here: those need further
+# AllowOverride classes (and "Options -MultiViews" is refused even with
+# AllowOverride Options). config/, database/ and storage/ have their own
+# .htaccess with "Require all denied".
+#
+# Without mod_rewrite the API is still reachable as
 #   /azurlane/index.php/api/health   or   /azurlane/index.php?route=/api/health
 # =============================================================================
-
-Options -Indexes -MultiViews
-DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
@@ -20,24 +25,15 @@ DirectoryIndex index.php
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-    # Never serve internal directories or dotfiles.
+    # Never serve internal directories, dotfiles, SQL, logs, lock files,
+    # documentation or configuration templates.
     RewriteRule ^(config|core|controllers|models|repositories|services|middleware|routes|storage|database)(/|$) - [F,L]
     RewriteRule (^|/)\. - [F,L]
+    RewriteRule (\.(sql|log|lock|md|dist)|config\.example\.php)$ - [F,L]
 
     # Every /api/... request goes to the front controller.
     RewriteRule ^api(/.*)?$ index.php [QSA,L]
 </IfModule>
-
-# Block configuration templates, SQL, logs and documentation files.
-<FilesMatch "(\.(sql|log|lock|md|dist)|config\.example\.php)$">
-    <IfModule mod_authz_core.c>
-        Require all denied
-    </IfModule>
-    <IfModule !mod_authz_core.c>
-        Order allow,deny
-        Deny from all
-    </IfModule>
-</FilesMatch>
 
 <IfModule mod_headers.c>
     Header always unset X-Powered-By

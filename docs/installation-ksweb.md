@@ -79,7 +79,17 @@ KSWEB install has that, so check it in step 6. If it is off:
    ```apache
    AllowOverride All
    ```
+   (`AllowOverride FileInfo` is the minimum the backend's `.htaccess` files
+   need.)
 4. Save and restart Apache from KSWEB.
+
+If afterwards **every** URL under `/azurlane` gives Apache's "Internal Server
+Error" page, even a plain text file such as `/azurlane/config/README.txt`,
+Apache refuses a line in one of the `.htaccess` files: `AllowOverride` is
+narrower than the files need (older backend versions needed exactly `All`).
+Apache writes the reason to its own error log, not to PHP's log. The
+`ErrorLog` line in `httpd.conf` names that file; look for
+`.htaccess: … not allowed here` or `Invalid command`.
 
 Until this works, use `…/azurlane/index.php` as the backend URL (the app
 offers this itself when it detects the problem). The API works the same way.

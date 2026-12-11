@@ -1,8 +1,11 @@
 # Internal directory: never served over HTTP.
-<IfModule mod_authz_core.c>
-    Require all denied
+# Uses only FileInfo directives, like ../.htaccess, so it works with
+# "AllowOverride FileInfo" as well as "AllowOverride All".
+<IfModule mod_alias.c>
+    RedirectMatch 403 .*
 </IfModule>
-<IfModule !mod_authz_core.c>
-    Order allow,deny
-    Deny from all
+<IfModule !mod_alias.c>
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
 </IfModule>
