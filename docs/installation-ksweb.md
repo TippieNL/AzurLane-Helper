@@ -91,6 +91,16 @@ Apache writes the reason to its own error log, not to PHP's log. The
 `ErrorLog` line in `httpd.conf` names that file; look for
 `.htaccess: … not allowed here` or `Invalid command`.
 
+**Can't find `httpd.conf` or the log?** KSWEB keeps Apache's configuration in
+its private app folder, which file managers can't open, but PHP runs as the
+KSWEB app and can read it. Copy `tools/ksweb-diag.php` from this repository to
+the htdocs root (next to the backend folder, not into it) and open
+`http://127.0.0.1:8000/ksweb-diag.php` on the phone. It shows the
+`AllowOverride`, `LoadModule` and `ErrorLog` lines with their file names and
+line numbers, which `.htaccess` version is installed, and the end of Apache's
+error log. It is read-only, only answers requests from the phone itself, and
+never reads `config/config.php`. Delete it afterwards.
+
 Until this works, use `…/azurlane/index.php` as the backend URL (the app
 offers this itself when it detects the problem). The API works the same way.
 Log files stay private either way: they are `.php` files that send nothing
