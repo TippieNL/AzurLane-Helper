@@ -1,0 +1,11 @@
+# Internal directory: never served over HTTP.
+# Uses only FileInfo directives, like ../.htaccess, so it works with
+# "AllowOverride FileInfo" as well as "AllowOverride All".
+<IfModule mod_alias.c>
+    RedirectMatch 403 .*
+</IfModule>
+<IfModule !mod_alias.c>
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</IfModule>

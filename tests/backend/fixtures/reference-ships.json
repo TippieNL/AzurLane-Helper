@@ -1,0 +1,1697 @@
+{
+ "10117": {
+  "id": "10117",
+  "names": {
+   "en": "Laffey",
+   "jp": "ラフィー",
+   "cn": "拉菲",
+   "code": "USS Laffey"
+  },
+  "rarity": "Elite",
+  "stars": {
+   "stars": "★★★★★",
+   "value": 5
+  },
+  "thumbnail": "https://raw.githubusercontent.com/iujab/azurlane-images/main/thumbnails/10117.png",
+  "wikiUrl": "https://azurlane.koumakan.jp/wiki/Laffey",
+  "class": "Benson Class",
+  "hullType": "Destroyer",
+  "nationality": "Eagle Union",
+  "stats": {
+   "level100": {
+    "health": 1686,
+    "firepower": 90,
+    "torpedo": 270,
+    "evasion": 170,
+    "antiwar": 152,
+    "aviation": 0,
+    "reload": 196,
+    "speed": 45,
+    "luck": 18,
+    "accuracy": 188
+   },
+   "level120": {
+    "health": 1868,
+    "firepower": 95,
+    "torpedo": 285,
+    "evasion": 193,
+    "antiwar": 166,
+    "aviation": 0,
+    "reload": 207,
+    "speed": 45,
+    "luck": 18,
+    "accuracy": 211
+   },
+   "level100Retrofit": {
+    "health": 1851,
+    "firepower": 150,
+    "torpedo": 310,
+    "evasion": 210,
+    "antiwar": 152,
+    "aviation": 0,
+    "reload": 196,
+    "speed": 45,
+    "luck": 18,
+    "accuracy": 188
+   },
+   "level120Retrofit": {
+    "health": 2033,
+    "firepower": 155,
+    "torpedo": 325,
+    "evasion": 233,
+    "antiwar": 166,
+    "aviation": 0,
+    "reload": 207,
+    "speed": 45,
+    "luck": 18,
+    "accuracy": 211
+   }
+  },
+  "enhanceValue": {
+   "firepower": 18,
+   "torpedo": 56,
+   "aviation": 0,
+   "reload": 60
+  },
+  "slots": [
+   {
+    "type": "Artillery (Destroyer)",
+    "minEfficiency": 1.2,
+    "maxEfficiency": 1.4
+   },
+   {
+    "type": "Torpedo",
+    "minEfficiency": 1.2,
+    "maxEfficiency": 1.25
+   },
+   {
+    "type": "Anti-Air Gun",
+    "minEfficiency": 1.2,
+    "maxEfficiency": 1.25
+   }
+  ],
+  "skills": [
+   {
+    "color": "red",
+    "names": {
+     "en": "Wargod of Solomon"
+    },
+    "description": "When this ship fires its Main Guns: 5.0% chance to increase this ship's FP, RLD, and EVA by 40.0% for 8s."
+   },
+   {
+    "color": "red",
+    "names": {
+     "en": "Annihilation Mode"
+    },
+    "description": "Every 20s: 70% chance for this ship to enter Annihilation Mode, firing a powerful barrage and increasing this ship's RLD by 200.0% for 10s."
+   },
+   {
+    "color": "red",
+    "names": {
+     "en": "All Out Assault Ⅱ"
+    },
+    "description": "Activates All Out Assault Ⅱ: Laffey once every 10 times the Main Guns are fired."
+   }
+  ],
+  "limitBreaks": [
+   [
+    "Unlock All Out Assault",
+    "Main gun efficiency +5%"
+   ],
+   [
+    "Torpedo base +1",
+    "Torpedo preload +1",
+    "Main gun efficiency +10%"
+   ],
+   [
+    "Improve All Out Assault",
+    "All weapons' efficiency +5%"
+   ]
+  ],
+  "construction": {
+   "availableIn": {
+    "light": true,
+    "heavy": false,
+    "aviation": false,
+    "limited": false,
+    "exchange": false
+   }
+  },
+  "scrapValue": {
+   "coin": 1448,
+   "oil": 0,
+   "medal": 4
+  },
+  "fleetTech": {
+   "techPoints": {
+    "collection": 8,
+    "maxLimitBreak": 16,
+    "maxLevel": 12,
+    "total": 36
+   },
+   "statsBonus": {
+    "collection": {
+     "stat": "health",
+     "bonus": 1,
+     "applicable": [
+      "Destroyer",
+      "DDG",
+      "DDG"
+     ]
+    },
+    "maxLevel": {
+     "stat": "firepower",
+     "bonus": 1,
+     "applicable": [
+      "Destroyer",
+      "DDG",
+      "DDG"
+     ]
+    }
+   }
+  },
+  "obtainedFrom": {
+   "fromMaps": [
+    "Chapter 2-1"
+   ],
+   "obtainedFrom": "Light ship Construction"
+  },
+  "retrofit": true,
+  "retrofitHullType": "Destroyer"
+ },
+ "10706": {
+  "id": "10706",
+  "names": {
+   "en": "Enterprise",
+   "jp": "エンタープライズ",
+   "cn": "企业",
+   "code": "USS Enterprise"
+  },
+  "rarity": "Super Rare",
+  "stars": {
+   "stars": "★★★★★★",
+   "value": 6
+  },
+  "thumbnail": "https://raw.githubusercontent.com/iujab/azurlane-images/main/thumbnails/10706.png",
+  "wikiUrl": "https://azurlane.koumakan.jp/wiki/Enterprise",
+  "class": "Yorktown Class",
+  "hullType": "Aircraft Carrier",
+  "nationality": "Eagle Union",
+  "stats": {
+   "level100": {
+    "health": 5292,
+    "firepower": 0,
+    "torpedo": 0,
+    "evasion": 52,
+    "antiwar": 284,
+    "aviation": 386,
+    "reload": 118,
+    "speed": 32.5,
+    "luck": 93,
+    "accuracy": 90
+   },
+   "level120": {
+    "health": 5843,
+    "firepower": 0,
+    "torpedo": 0,
+    "evasion": 58,
+    "antiwar": 311,
+    "aviation": 405,
+    "reload": 125,
+    "speed": 32.5,
+    "luck": 93,
+    "accuracy": 101
+   }
+  },
+  "enhanceValue": {
+   "firepower": 0,
+   "torpedo": 0,
+   "aviation": 83,
+   "reload": 36
+  },
+  "slots": [
+   {
+    "type": "Fighter",
+    "minEfficiency": 1.1,
+    "maxEfficiency": 1.25
+   },
+   {
+    "type": "Dive Bomber",
+    "minEfficiency": 1.1,
+    "maxEfficiency": 1.25
+   },
+   {
+    "type": "Torpedo Bomber",
+    "minEfficiency": 1.1,
+    "maxEfficiency": 1.25
+   }
+  ],
+  "skills": [
+   {
+    "color": "red",
+    "names": {
+     "en": "Lucky E"
+    },
+    "description": "When this ship launches an Airstrike: 70% chance for the Airstrike to deal double DMG and for this ship to evade all enemy attacks for 8s."
+   }
+  ],
+  "limitBreaks": [
+   [
+    "All fighters +1",
+    "Aircraft efficiency +3%"
+   ],
+   [
+    "Hangar capacity +1",
+    "All Dive Bombers +1",
+    "Aircraft efficiency +5%"
+   ],
+   [
+    "All aircraft +1",
+    "Aircraft efficiency +7%"
+   ]
+  ],
+  "scrapValue": {
+   "coin": 2920,
+   "oil": 0,
+   "medal": 10
+  },
+  "fleetTech": {
+   "techPoints": {
+    "collection": 12,
+    "maxLimitBreak": 25,
+    "maxLevel": 19,
+    "total": 56
+   },
+   "statsBonus": {
+    "collection": {
+     "stat": "health",
+     "bonus": 1,
+     "applicable": [
+      "Light Carrier",
+      "Aircraft Carrier"
+     ]
+    },
+    "maxLevel": {
+     "stat": "aviation",
+     "bonus": 2,
+     "applicable": [
+      "Light Carrier",
+      "Aircraft Carrier"
+     ]
+    }
+   }
+  },
+  "obtainedFrom": {
+   "obtainedFrom": "Requisition (random chance)"
+  },
+  "retrofit": false
+ },
+ "20121": {
+  "id": "20121",
+  "names": {
+   "en": "Javelin",
+   "jp": "ジャベリン",
+   "cn": "标枪",
+   "code": "HMS Javelin"
+  },
+  "rarity": "Elite",
+  "stars": {
+   "stars": "★★★★★",
+   "value": 5
+  },
+  "thumbnail": "https://raw.githubusercontent.com/iujab/azurlane-images/main/thumbnails/20121.png",
+  "wikiUrl": "https://azurlane.koumakan.jp/wiki/Javelin",
+  "class": "J Class",
+  "hullType": "Destroyer",
+  "nationality": "Royal Navy",
+  "stats": {
+   "level100": {
+    "health": 1346,
+    "firepower": 72,
+    "torpedo": 335,
+    "evasion": 219,
+    "antiwar": 138,
+    "aviation": 0,
+    "reload": 185,
+    "speed": 43.2,
+    "luck": 65,
+    "accuracy": 179
+   },
+   "level120": {
+    "health": 1491,
+    "firepower": 76,
+    "torpedo": 353,
+    "evasion": 247,
+    "antiwar": 151,
+    "aviation": 0,
+    "reload": 195,
+    "speed": 43.2,
+    "luck": 65,
+    "accuracy": 201
+   },
+   "level100Retrofit": {
+    "health": 1511,
+    "firepower": 82,
+    "torpedo": 390,
+    "evasion": 259,
+    "antiwar": 138,
+    "aviation": 0,
+    "reload": 185,
+    "speed": 46.2,
+    "luck": 65,
+    "accuracy": 179
+   },
+   "level120Retrofit": {
+    "health": 1656,
+    "firepower": 86,
+    "torpedo": 408,
+    "evasion": 287,
+    "antiwar": 151,
+    "aviation": 0,
+    "reload": 195,
+    "speed": 46.2,
+    "luck": 65,
+    "accuracy": 201
+   }
+  },
+  "enhanceValue": {
+   "firepower": 15,
+   "torpedo": 70,
+   "aviation": 0,
+   "reload": 57
+  },
+  "slots": [
+   {
+    "type": "Artillery (Destroyer)",
+    "minEfficiency": 1,
+    "maxEfficiency": 1.2
+   },
+   {
+    "type": "Torpedo",
+    "minEfficiency": 1.45,
+    "maxEfficiency": 1.5
+   },
+   {
+    "type": "Anti-Air Gun",
+    "minEfficiency": 1,
+    "maxEfficiency": 1.05
+   }
+  ],
+  "skills": [
+   {
+    "color": "blue",
+    "names": {
+     "en": "Javelin Raid"
+    },
+    "description": "When this ship fires its Main Guns: 5.0% chance to increase this ship's EVA by 60% for 8s."
+   },
+   {
+    "color": "red",
+    "names": {
+     "en": "Assault Mode"
+    },
+    "description": "Every 20s: 70% chance for this ship to enter Assault Mode, firing a powerful barrage and increasing this ship's TRP by 30.0% for 8s. "
+   },
+   {
+    "color": "red",
+    "names": {
+     "en": "All Out Assault Ⅱ"
+    },
+    "description": "Activates All Out Assault Ⅱ: Javelin once every 10 times the Main Guns are fired."
+   }
+  ],
+  "limitBreaks": [
+   [
+    "Unlock All Out Assault",
+    "Main gun efficiency +5%"
+   ],
+   [
+    "Torpedo base +1",
+    "Torpedo preload +1",
+    "Main gun efficiency +10%"
+   ],
+   [
+    "Improve All Out Assault",
+    "All weapons' efficiency +5%"
+   ]
+  ],
+  "construction": {
+   "availableIn": {
+    "light": true,
+    "heavy": false,
+    "aviation": false,
+    "limited": false,
+    "exchange": false
+   }
+  },
+  "scrapValue": {
+   "coin": 1448,
+   "oil": 0,
+   "medal": 4
+  },
+  "fleetTech": {
+   "techPoints": {
+    "collection": 6,
+    "maxLimitBreak": 12,
+    "maxLevel": 9,
+    "total": 27
+   },
+   "statsBonus": {
+    "collection": {
+     "stat": "health",
+     "bonus": 1,
+     "applicable": [
+      "Destroyer",
+      "DDG",
+      "DDG"
+     ]
+    },
+    "maxLevel": {
+     "stat": "evasion",
+     "bonus": 1,
+     "applicable": [
+      "Destroyer",
+      "DDG",
+      "DDG"
+     ]
+    }
+   }
+  },
+  "obtainedFrom": {
+   "fromMaps": [
+    "Chapter 2-1"
+   ],
+   "obtainedFrom": "Light ship Construction"
+  },
+  "retrofit": true,
+  "retrofitHullType": "Destroyer"
+ },
+ "20212": {
+  "id": "20212",
+  "names": {
+   "en": "Belfast",
+   "jp": "ベルファスト",
+   "cn": "贝尔法斯特",
+   "code": "HMS Belfast"
+  },
+  "rarity": "Super Rare",
+  "stars": {
+   "stars": "★★★★★★",
+   "value": 6
+  },
+  "thumbnail": "https://raw.githubusercontent.com/iujab/azurlane-images/main/thumbnails/20212.png",
+  "wikiUrl": "https://azurlane.koumakan.jp/wiki/Belfast",
+  "class": "Edinburgh Class",
+  "hullType": "Light Cruiser",
+  "nationality": "Royal Navy",
+  "stats": {
+   "level100": {
+    "health": 3400,
+    "firepower": 160,
+    "torpedo": 304,
+    "evasion": 91,
+    "antiwar": 253,
+    "aviation": 0,
+    "reload": 163,
+    "speed": 32,
+    "luck": 88,
+    "accuracy": 135
+   },
+   "level120": {
+    "health": 3745,
+    "firepower": 169,
+    "torpedo": 321,
+    "evasion": 104,
+    "antiwar": 276,
+    "aviation": 0,
+    "reload": 172,
+    "speed": 32,
+    "luck": 88,
+    "accuracy": 151
+   },
+   "level100Retrofit": {
+    "health": 3565,
+    "firepower": 220,
+    "torpedo": 304,
+    "evasion": 111,
+    "antiwar": 313,
+    "aviation": 0,
+    "reload": 163,
+    "speed": 32,
+    "luck": 88,
+    "accuracy": 135
+   },
+   "level120Retrofit": {
+    "health": 3910,
+    "firepower": 229,
+    "torpedo": 321,
+    "evasion": 124,
+    "antiwar": 336,
+    "aviation": 0,
+    "reload": 172,
+    "speed": 32,
+    "luck": 88,
+    "accuracy": 151
+   }
+  },
+  "enhanceValue": {
+   "firepower": 33,
+   "torpedo": 63,
+   "aviation": 0,
+   "reload": 50
+  },
+  "slots": [
+   {
+    "type": "Artillery (Light Cruiser)",
+    "minEfficiency": 1.3,
+    "maxEfficiency": 1.5
+   },
+   {
+    "type": "Torpedo",
+    "minEfficiency": 1.45,
+    "maxEfficiency": 1.55
+   },
+   {
+    "type": "Anti-Air Gun",
+    "minEfficiency": 1,
+    "maxEfficiency": 1
+   }
+  ],
+  "skills": [
+   {
+    "color": "red",
+    "names": {
+     "en": "Burn Order"
+    },
+    "description": "Increases this ship's DMG with HE by 25.0% and chance to ignite enemies by 3.0%."
+   },
+   {
+    "color": "blue",
+    "names": {
+     "en": "Smokescreen: Light Cruisers"
+    },
+    "description": "10s after the battle begins and 20.0% chance every 20s after that: deploys a smokescreen that increases Evasion Rate by 35.0% and decreases DMG taken from enemy aircraft by 35.0% for all your ships inside it. Smokescreen lasts for 10s, and does not stack with other smokescreens."
+   },
+   {
+    "color": "yellow",
+    "names": {
+     "en": "A Perfectly Reliable Maid"
+    },
+    "description": "Increases Anti-Air Gun efficiency by 30.0%. At the start of battle, and every 20s afterwards: restores HP of each Vanguard ship by 3.0% of their Max HP, then fires a Lv.10 special barrage (DMG is based on the skill's level); enemies hit by this barrage are inflicted with a special Burn debuff, dealing 350 damage every 3s for 15s."
+   },
+   {
+    "color": "red",
+    "names": {
+     "en": "All Out Assault Ⅱ"
+    },
+    "description": "Activates All Out Assault Ⅱ: Belfast once every 8 times the Main Guns are fired."
+   }
+  ],
+  "limitBreaks": [
+   [
+    "Unlock All Out Assault",
+    "Main gun efficiency +5%"
+   ],
+   [
+    "Torpedo base +1",
+    "Torpedo preload +1",
+    "Torpedo efficiency +10%"
+   ],
+   [
+    "Improve All Out Assault",
+    "Main gun efficiency +15%"
+   ]
+  ],
+  "construction": {
+   "availableIn": {
+    "light": true,
+    "heavy": false,
+    "aviation": false,
+    "limited": false,
+    "exchange": false
+   }
+  },
+  "scrapValue": {
+   "coin": 1700,
+   "oil": 0,
+   "medal": 10
+  },
+  "fleetTech": {
+   "techPoints": {
+    "collection": 12,
+    "maxLimitBreak": 24,
+    "maxLevel": 18,
+    "total": 54
+   },
+   "statsBonus": {
+    "collection": {
+     "stat": "antiaircraft",
+     "bonus": 1,
+     "applicable": [
+      "Light Cruiser"
+     ]
+    },
+    "maxLevel": {
+     "stat": "firepower",
+     "bonus": 1,
+     "applicable": [
+      "Light Cruiser"
+     ]
+    }
+   }
+  },
+  "obtainedFrom": {
+   "obtainedFrom": "Requisition (random chance)"
+  },
+  "retrofit": true,
+  "retrofitHullType": "Light Cruiser"
+ },
+ "20232": {
+  "id": "20232",
+  "names": {
+   "en": "Enterprise",
+   "jp": "エンタープライズ",
+   "cn": "进取",
+   "code": "HMS Enterprise"
+  },
+  "rarity": "Elite",
+  "stars": {
+   "stars": "★★★★★",
+   "value": 5
+  },
+  "thumbnail": "https://raw.githubusercontent.com/iujab/azurlane-images/main/thumbnails/20232.png",
+  "wikiUrl": "https://azurlane.koumakan.jp/wiki/Enterprise",
+  "class": "Emerald Class",
+  "hullType": "Light Cruiser",
+  "nationality": "Royal Navy",
+  "stats": {
+   "level100": {
+    "health": 3026,
+    "firepower": 135,
+    "torpedo": 256,
+    "evasion": 97,
+    "antiwar": 295,
+    "aviation": 0,
+    "reload": 166,
+    "speed": 33,
+    "luck": 83,
+    "accuracy": 143
+   },
+   "level120": {
+    "health": 3337,
+    "firepower": 142,
+    "torpedo": 270,
+    "evasion": 110,
+    "antiwar": 322,
+    "aviation": 0,
+    "reload": 175,
+    "speed": 33,
+    "luck": 83,
+    "accuracy": 160
+   }
+  },
+  "enhanceValue": {
+   "firepower": 28,
+   "torpedo": 53,
+   "aviation": 0,
+   "reload": 51
+  },
+  "slots": [
+   {
+    "type": "Artillery (Light Cruiser)",
+    "minEfficiency": 1.2,
+    "maxEfficiency": 1.35
+   },
+   {
+    "type": "Torpedo",
+    "minEfficiency": 1.4,
+    "maxEfficiency": 1.55
+   },
+   {
+    "type": "Anti-Air Gun",
+    "minEfficiency": 1,
+    "maxEfficiency": 1
+   }
+  ],
+  "skills": [
+   {
+    "color": "red",
+    "names": {
+     "en": "Time to Clean"
+    },
+    "description": "Increases this ship's equipped torpedo DMG dealt by 15.0% and increases her DMG dealt to DDs and Torpedo Ships by 15.0%."
+   },
+   {
+    "color": "blue",
+    "names": {
+     "en": "Mobility Mastery"
+    },
+    "description": "Decreases this ship's DMG taken from enemy DD guns and torpedoes by 10.0%. Every 20s: increases this ship's Speed by 5 and FP by 20.0% for 10s."
+   },
+   {
+    "color": "red",
+    "names": {
+     "en": "All Out Assault II"
+    },
+    "description": "Activates All Out Assault II: Emerald-class once every 8 times the Main Guns are fired."
+   }
+  ],
+  "limitBreaks": [
+   [
+    "Unlock All Out Assault I",
+    "Main gun efficiency +5%"
+   ],
+   [
+    "Torpedo base +1",
+    "Torpedo preload +1",
+    "Main gun efficiency +10%"
+   ],
+   [
+    "Improve All Out Assault",
+    "Torpedo efficiency +15%"
+   ]
+  ],
+  "construction": {
+   "availableIn": {
+    "light": true,
+    "heavy": false,
+    "aviation": false,
+    "limited": true,
+    "exchange": false
+   }
+  },
+  "scrapValue": {
+   "coin": 1700,
+   "oil": 0,
+   "medal": 4
+  },
+  "fleetTech": {
+   "techPoints": {
+    "collection": 6,
+    "maxLimitBreak": 12,
+    "maxLevel": 9,
+    "total": 27
+   },
+   "statsBonus": {
+    "collection": {
+     "stat": "health",
+     "bonus": 1,
+     "applicable": [
+      "Light Cruiser"
+     ]
+    },
+    "maxLevel": {
+     "stat": "torpedo",
+     "bonus": 1,
+     "applicable": [
+      "Light Cruiser"
+     ]
+    }
+   }
+  },
+  "obtainedFrom": {
+   "obtainedFrom": "Event: Angel of the Iris"
+  },
+  "retrofit": false
+ },
+ "20403": {
+  "id": "20403",
+  "names": {
+   "en": "Hood",
+   "jp": "フッド",
+   "cn": "胡德",
+   "code": "HMS Hood"
+  },
+  "rarity": "Super Rare",
+  "stars": {
+   "stars": "★★★★★★",
+   "value": 6
+  },
+  "thumbnail": "https://raw.githubusercontent.com/iujab/azurlane-images/main/thumbnails/20403.png",
+  "wikiUrl": "https://azurlane.koumakan.jp/wiki/Hood",
+  "class": "Admiral Class",
+  "hullType": "Battlecruiser",
+  "nationality": "Royal Navy",
+  "stats": {
+   "level100": {
+    "health": 7243,
+    "firepower": 308,
+    "torpedo": 0,
+    "evasion": 31,
+    "antiwar": 279,
+    "aviation": 0,
+    "reload": 142,
+    "speed": 31,
+    "luck": 38,
+    "accuracy": 57
+   },
+   "level120": {
+    "health": 7967,
+    "firepower": 324,
+    "torpedo": 0,
+    "evasion": 35,
+    "antiwar": 305,
+    "aviation": 0,
+    "reload": 150,
+    "speed": 31,
+    "luck": 38,
+    "accuracy": 64
+   }
+  },
+  "enhanceValue": {
+   "firepower": 66,
+   "torpedo": 0,
+   "aviation": 0,
+   "reload": 44
+  },
+  "slots": [
+   {
+    "type": "Artillery (Battleship)",
+    "minEfficiency": 1.1,
+    "maxEfficiency": 1.4
+   },
+   {
+    "type": "Artillery (Destroyer)",
+    "minEfficiency": 1.5,
+    "maxEfficiency": 1.5
+   },
+   {
+    "type": "Anti-Air Gun",
+    "minEfficiency": 1,
+    "maxEfficiency": 1
+   }
+  ],
+  "skills": [
+   {
+    "color": "red",
+    "names": {
+     "en": "Royal Navy's Glory"
+    },
+    "description": "When this ship fires a Salvo: 70.0% chance to fire a special barrage and increase the RLD of your Main Fleet by 40.0% for 8s. Barrage DMG is based on the skill's level."
+   }
+  ],
+  "limitBreaks": [
+   [
+    "Main gun base +1",
+    "Main gun efficiency +5%"
+   ],
+   [
+    "Secondary Gun base +2",
+    "Main gun efficiency +10%"
+   ],
+   [
+    "Main gun base +1",
+    "Main gun efficiency +15%"
+   ]
+  ],
+  "construction": {
+   "availableIn": {
+    "light": false,
+    "heavy": true,
+    "aviation": false,
+    "limited": false,
+    "exchange": false
+   }
+  },
+  "scrapValue": {
+   "coin": 2682,
+   "oil": 0,
+   "medal": 10
+  },
+  "fleetTech": {
+   "techPoints": {
+    "collection": 16,
+    "maxLimitBreak": 32,
+    "maxLevel": 24,
+    "total": 72
+   },
+   "statsBonus": {
+    "collection": {
+     "stat": "health",
+     "bonus": 1,
+     "applicable": [
+      "Battlecruiser",
+      "Battleship",
+      "Aviation Battleship"
+     ]
+    },
+    "maxLevel": {
+     "stat": "evasion",
+     "bonus": 1,
+     "applicable": [
+      "Battlecruiser"
+     ]
+    }
+   }
+  },
+  "obtainedFrom": {
+   "obtainedFrom": "Requisition (random chance)"
+  },
+  "retrofit": false
+ },
+ "30105": {
+  "id": "30105",
+  "names": {
+   "en": "Ayanami",
+   "jp": "綾波",
+   "cn": "绫波",
+   "code": "IJN Ayanami"
+  },
+  "rarity": "Elite",
+  "stars": {
+   "stars": "★★★★★",
+   "value": 5
+  },
+  "thumbnail": "https://raw.githubusercontent.com/iujab/azurlane-images/main/thumbnails/30105.png",
+  "wikiUrl": "https://azurlane.koumakan.jp/wiki/Ayanami",
+  "class": "Fubuki Class Type II (Ayanami)",
+  "hullType": "Destroyer",
+  "nationality": "Sakura Empire",
+  "stats": {
+   "level100": {
+    "health": 1531,
+    "firepower": 58,
+    "torpedo": 457,
+    "evasion": 203,
+    "antiwar": 126,
+    "aviation": 0,
+    "reload": 191,
+    "speed": 45.6,
+    "luck": 36,
+    "accuracy": 169
+   },
+   "level120": {
+    "health": 1696,
+    "firepower": 61,
+    "torpedo": 480,
+    "evasion": 230,
+    "antiwar": 138,
+    "aviation": 0,
+    "reload": 201,
+    "speed": 45.6,
+    "luck": 36,
+    "accuracy": 189
+   },
+   "level100Retrofit": {
+    "health": 1696,
+    "firepower": 68,
+    "torpedo": 517,
+    "evasion": 223,
+    "antiwar": 126,
+    "aviation": 0,
+    "reload": 206,
+    "speed": 48.6,
+    "luck": 36,
+    "accuracy": 169
+   },
+   "level120Retrofit": {
+    "health": 1861,
+    "firepower": 71,
+    "torpedo": 540,
+    "evasion": 250,
+    "antiwar": 138,
+    "aviation": 0,
+    "reload": 216,
+    "speed": 48.6,
+    "luck": 36,
+    "accuracy": 189
+   }
+  },
+  "enhanceValue": {
+   "firepower": 12,
+   "torpedo": 97,
+   "aviation": 0,
+   "reload": 59
+  },
+  "slots": [
+   {
+    "type": "Artillery (Destroyer)",
+    "minEfficiency": 0.75,
+    "maxEfficiency": 0.8
+   },
+   {
+    "type": "Torpedo",
+    "minEfficiency": 1.4,
+    "maxEfficiency": 1.6
+   },
+   {
+    "type": "Anti-Air Gun",
+    "minEfficiency": 0.7,
+    "maxEfficiency": 0.75
+   }
+  ],
+  "skills": [
+   {
+    "color": "red",
+    "names": {
+     "en": "The Demon"
+    },
+    "description": "When this ship fires its Main Guns: 5.0% chance to increase this ship's TRP by 60% for 12s."
+   },
+   {
+    "color": "blue",
+    "names": {
+     "en": "Demon Dance"
+    },
+    "description": "Every 20s: 70% chance for this ship to begin its Demon Dance, firing a powerful barrage and increasing its EVA by 30.0% for 5s."
+   },
+   {
+    "color": "red",
+    "names": {
+     "en": "All Out Assault Ⅱ"
+    },
+    "description": "Activates All Out Assault Ⅱ: Ayanami once every 10 times the Main Guns are fired."
+   }
+  ],
+  "limitBreaks": [
+   [
+    "Unlock All Out Assault I",
+    "Torpedo efficiency +5%"
+   ],
+   [
+    "Torpedo base +1",
+    "Torpedo preload +1",
+    "Torpedo efficiency +10%"
+   ],
+   [
+    "Improve All Out Assault",
+    "All weapons' efficiency +5%"
+   ]
+  ],
+  "scrapValue": {
+   "coin": 1448,
+   "oil": 0,
+   "medal": 4
+  },
+  "fleetTech": {
+   "techPoints": {
+    "collection": 5,
+    "maxLimitBreak": 11,
+    "maxLevel": 8,
+    "total": 24
+   },
+   "statsBonus": {
+    "collection": {
+     "stat": "health",
+     "bonus": 1,
+     "applicable": [
+      "Destroyer",
+      "DDG",
+      "DDG"
+     ]
+    },
+    "maxLevel": {
+     "stat": "torpedo",
+     "bonus": 1,
+     "applicable": [
+      "Destroyer",
+      "DDG",
+      "DDG"
+     ]
+    }
+   }
+  },
+  "obtainedFrom": {
+   "obtainedFrom": "Unlocked in collection"
+  },
+  "retrofit": true,
+  "retrofitHullType": "Destroyer"
+ },
+ "30505": {
+  "id": "30505",
+  "names": {
+   "en": "Nagato",
+   "jp": "長門",
+   "cn": "长门",
+   "code": "IJN Nagato"
+  },
+  "rarity": "Super Rare",
+  "stars": {
+   "stars": "★★★★★★",
+   "value": 6
+  },
+  "thumbnail": "https://raw.githubusercontent.com/iujab/azurlane-images/main/thumbnails/30505.png",
+  "wikiUrl": "https://azurlane.koumakan.jp/wiki/Nagato",
+  "class": "Nagato Class",
+  "hullType": "Battleship",
+  "nationality": "Sakura Empire",
+  "stats": {
+   "level100": {
+    "health": 6927,
+    "firepower": 376,
+    "torpedo": 0,
+    "evasion": 30,
+    "antiwar": 157,
+    "aviation": 0,
+    "reload": 131,
+    "speed": 25,
+    "luck": 71,
+    "accuracy": 59
+   },
+   "level120": {
+    "health": 7658,
+    "firepower": 395,
+    "torpedo": 0,
+    "evasion": 35,
+    "antiwar": 172,
+    "aviation": 0,
+    "reload": 138,
+    "speed": 25,
+    "luck": 71,
+    "accuracy": 66
+   }
+  },
+  "enhanceValue": {
+   "firepower": 79,
+   "torpedo": 0,
+   "aviation": 0,
+   "reload": 40
+  },
+  "slots": [
+   {
+    "type": "Artillery (Battleship)",
+    "minEfficiency": 1.05,
+    "maxEfficiency": 1.35
+   },
+   {
+    "type": "Artillery (Destroyer)",
+    "minEfficiency": 2.1,
+    "maxEfficiency": 2.1
+   },
+   {
+    "type": "Anti-Air Gun",
+    "minEfficiency": 1,
+    "maxEfficiency": 1
+   }
+  ],
+  "skills": [
+   {
+    "color": "yellow",
+    "names": {
+     "en": "4th Combined Fleet Flagship"
+    },
+    "description": "When sortied as the Flagship: increases all your Sakura Empire ships' FP by 10.0% and RLD and Accuracy by 20.0%. Also increases the DMG of all your Sakura Empire Carriers by 20.0%."
+   },
+   {
+    "color": "red",
+    "names": {
+     "en": "Big Seven: Sakura"
+    },
+    "description": "When this ship fires its Main Guns: 40.0% chance to fire a special barrage. Barrage damage is based on the skill's level."
+   }
+  ],
+  "limitBreaks": [
+   [
+    "Main gun base +1",
+    "Main gun efficiency +5%"
+   ],
+   [
+    "Secondary Gun base +2",
+    "Main gun efficiency +10%"
+   ],
+   [
+    "Main gun base +1",
+    "Main gun efficiency +15%"
+   ]
+  ],
+  "construction": {
+   "availableIn": {
+    "light": false,
+    "heavy": false,
+    "aviation": false,
+    "limited": true,
+    "exchange": false
+   }
+  },
+  "scrapValue": {
+   "coin": 3170,
+   "oil": 0,
+   "medal": 10
+  },
+  "fleetTech": {
+   "techPoints": {
+    "collection": 18,
+    "maxLimitBreak": 36,
+    "maxLevel": 27,
+    "total": 81
+   },
+   "statsBonus": {
+    "collection": {
+     "stat": "health",
+     "bonus": 2,
+     "applicable": [
+      "Battlecruiser",
+      "Battleship",
+      "Aviation Battleship"
+     ]
+    },
+    "maxLevel": {
+     "stat": "firepower",
+     "bonus": 1,
+     "applicable": [
+      "Battlecruiser",
+      "Battleship",
+      "Aviation Battleship"
+     ]
+    }
+   }
+  },
+  "obtainedFrom": {
+   "obtainedFrom": "Event: Ink-Stained Steel Sakura"
+  },
+  "retrofit": false
+ },
+ "30801": {
+  "id": "30801",
+  "names": {
+   "en": "I-19",
+   "jp": "伊19",
+   "cn": "伊19",
+   "code": "IJN I19"
+  },
+  "rarity": "Super Rare",
+  "stars": {
+   "stars": "★★★★★★",
+   "value": 6
+  },
+  "thumbnail": "https://raw.githubusercontent.com/iujab/azurlane-images/main/thumbnails/30801.png",
+  "wikiUrl": "https://azurlane.koumakan.jp/wiki/I-19",
+  "class": "Type B1",
+  "hullType": "Submarine",
+  "nationality": "Sakura Empire",
+  "stats": {
+   "level100": {
+    "health": 1844,
+    "firepower": 52,
+    "torpedo": 493,
+    "evasion": 37,
+    "antiwar": 0,
+    "aviation": 0,
+    "reload": 98,
+    "speed": 18.8,
+    "luck": 19,
+    "accuracy": 143
+   },
+   "level120": {
+    "health": 2043,
+    "firepower": 55,
+    "torpedo": 518,
+    "evasion": 42,
+    "antiwar": 0,
+    "aviation": 0,
+    "reload": 104,
+    "speed": 18.8,
+    "luck": 19,
+    "accuracy": 160
+   }
+  },
+  "enhanceValue": {
+   "firepower": 11,
+   "torpedo": 105,
+   "aviation": 0,
+   "reload": 30
+  },
+  "slots": [
+   {
+    "type": "Torpedo (Submarine)",
+    "minEfficiency": 1.2,
+    "maxEfficiency": 1.35
+   },
+   {
+    "type": "Torpedo (Submarine)",
+    "minEfficiency": 1,
+    "maxEfficiency": 1.15
+   },
+   {
+    "type": "Artillery (Destroyer)",
+    "minEfficiency": 0.8,
+    "maxEfficiency": 0.8
+   }
+  ],
+  "skills": [
+   {
+    "color": "red",
+    "names": {
+     "en": "Fatal Perforation"
+    },
+    "description": "8s after this boat enters the battle: fires a Lv.10 torpedo barrage that can pierce through enemies, damaging up to 2 targets per torpedo. Barrage DMG is based on the skill's level."
+   },
+   {
+    "color": "red",
+    "names": {
+     "en": "Slow Torpedoes"
+    },
+    "description": "Increases the DMG of this ship's Torpedoes by 12.0% but decreases their Speed by 1."
+   },
+   {
+    "color": "red",
+    "names": {
+     "en": "All Out Assault Ⅱ"
+    },
+    "description": "Activates All Out Assault Ⅱ: I-19 immediately after entering the battle."
+   }
+  ],
+  "limitBreaks": [
+   [
+    "Unlock All Out Assault I",
+    "Torpedo efficiency +5%"
+   ],
+   [
+    "Torpedo base +1",
+    "Improve Hunting Range"
+   ],
+   [
+    "Improve All Out Assault",
+    "Torpedo efficiency +10%"
+   ]
+  ],
+  "construction": {
+   "availableIn": {
+    "light": false,
+    "heavy": false,
+    "aviation": true,
+    "limited": false,
+    "exchange": false
+   }
+  },
+  "scrapValue": {
+   "coin": 1206,
+   "oil": 0,
+   "medal": 10
+  },
+  "fleetTech": {
+   "techPoints": {
+    "collection": 6,
+    "maxLimitBreak": 12,
+    "maxLevel": 9,
+    "total": 27
+   },
+   "statsBonus": {
+    "collection": {
+     "stat": "accuracy",
+     "bonus": 1,
+     "applicable": [
+      "Submarine",
+      "Aviation Submarine "
+     ]
+    },
+    "maxLevel": {
+     "stat": "torpedo",
+     "bonus": 2,
+     "applicable": [
+      "Submarine",
+      "Aviation Submarine "
+     ]
+    }
+   }
+  },
+  "obtainedFrom": {
+   "obtainedFrom": "Special Construction"
+  },
+  "retrofit": false
+ },
+ "31201": {
+  "id": "31201",
+  "names": {
+   "en": "Akashi",
+   "jp": "明石",
+   "cn": "明石",
+   "code": "IJN Akashi"
+  },
+  "rarity": "Super Rare",
+  "stars": {
+   "stars": "★★★★★★",
+   "value": 6
+  },
+  "thumbnail": "https://raw.githubusercontent.com/iujab/azurlane-images/main/thumbnails/31201.png",
+  "wikiUrl": "https://azurlane.koumakan.jp/wiki/Akashi",
+  "class": "Akashi Class",
+  "hullType": "Repair",
+  "nationality": "Sakura Empire",
+  "stats": {
+   "level100": {
+    "health": 3520,
+    "firepower": 39,
+    "torpedo": 0,
+    "evasion": 37,
+    "antiwar": 138,
+    "aviation": 0,
+    "reload": 161,
+    "speed": 19.2,
+    "luck": 53,
+    "accuracy": 90
+   },
+   "level120": {
+    "health": 3891,
+    "firepower": 41,
+    "torpedo": 0,
+    "evasion": 43,
+    "antiwar": 151,
+    "aviation": 0,
+    "reload": 170,
+    "speed": 19.2,
+    "luck": 53,
+    "accuracy": 101
+   }
+  },
+  "enhanceValue": {
+   "firepower": 8,
+   "torpedo": 0,
+   "aviation": 0,
+   "reload": 50
+  },
+  "slots": [
+   {
+    "type": "Auxiliary",
+    "minEfficiency": 1,
+    "maxEfficiency": 1
+   },
+   {
+    "type": "Anti-Air Gun",
+    "minEfficiency": 0.85,
+    "maxEfficiency": 1
+   },
+   {
+    "type": "Anti-Air Gun",
+    "minEfficiency": 0.85,
+    "maxEfficiency": 1
+   }
+  ],
+  "skills": [
+   {
+    "color": "blue",
+    "names": {
+     "en": "Logistics Repair"
+    },
+    "description": "Every 35s: heals all your ships for 3.0% of Akashi's max HP."
+   },
+   {
+    "color": "yellow",
+    "names": {
+     "en": "Reload Command: Vanguard"
+    },
+    "description": "Increases the RLD of your Vanguard by 15.0%. Does not stack with the same skill."
+   },
+   {
+    "color": "blue",
+    "names": {
+     "en": "Regular Maintenance"
+    },
+    "description": "When sortieing with this ship: receive 3 Emergency Repairs. You cannot level this skill."
+   }
+  ],
+  "limitBreaks": [
+   [
+    "Strategy: Emergency Repair chances +1",
+    "AA gun efficiency +3%"
+   ],
+   [
+    "Team ammo +1",
+    "AA gun base +1",
+    "AA gun efficiency +5%"
+   ],
+   [
+    "Strategy: Emergency Repair chances +1",
+    "AA gun efficiency +7%"
+   ]
+  ],
+  "scrapValue": {
+   "coin": 1570,
+   "oil": 0,
+   "medal": 10
+  },
+  "fleetTech": {
+   "techPoints": {
+    "collection": 9,
+    "maxLimitBreak": 19,
+    "maxLevel": 14,
+    "total": 42
+   },
+   "statsBonus": {
+    "collection": {
+     "stat": "health",
+     "bonus": 1,
+     "applicable": [
+      "Repair"
+     ]
+    },
+    "maxLevel": {
+     "stat": "health",
+     "bonus": 1,
+     "applicable": [
+      "Repair"
+     ]
+    }
+   }
+  },
+  "obtainedFrom": {
+   "obtainedFrom": "Hidden Mission:Im-paws-ible quest"
+  },
+  "retrofit": false
+ },
+ "40303": {
+  "id": "40303",
+  "names": {
+   "en": "Prinz Eugen",
+   "jp": "プリンツ・オイゲン",
+   "cn": "欧根亲王",
+   "code": "KMS Prinz Eugen"
+  },
+  "rarity": "Super Rare",
+  "stars": {
+   "stars": "★★★★★★",
+   "value": 6
+  },
+  "thumbnail": "https://raw.githubusercontent.com/iujab/azurlane-images/main/thumbnails/40303.png",
+  "wikiUrl": "https://azurlane.koumakan.jp/wiki/Prinz%20Eugen",
+  "class": "Admiral Hipper Class",
+  "hullType": "Heavy Cruiser",
+  "nationality": "Iron Blood",
+  "stats": {
+   "level100": {
+    "health": 5362,
+    "firepower": 202,
+    "torpedo": 136,
+    "evasion": 50,
+    "antiwar": 176,
+    "aviation": 0,
+    "reload": 163,
+    "speed": 25.6,
+    "luck": 78,
+    "accuracy": 108
+   },
+   "level120": {
+    "health": 5898,
+    "firepower": 214,
+    "torpedo": 144,
+    "evasion": 58,
+    "antiwar": 193,
+    "aviation": 0,
+    "reload": 172,
+    "speed": 25.6,
+    "luck": 78,
+    "accuracy": 121
+   }
+  },
+  "enhanceValue": {
+   "firepower": 36,
+   "torpedo": 28,
+   "aviation": 0,
+   "reload": 50
+  },
+  "slots": [
+   {
+    "type": "Artillery (Heavy Cruiser)",
+    "minEfficiency": 1.15,
+    "maxEfficiency": 1.25
+   },
+   {
+    "type": "Torpedo",
+    "minEfficiency": 1.5,
+    "maxEfficiency": 1.6
+   },
+   {
+    "type": "Anti-Air Gun",
+    "minEfficiency": 1.1,
+    "maxEfficiency": 1.2
+   }
+  ],
+  "skills": [
+   {
+    "color": "blue",
+    "names": {
+     "en": "Unbreakable Shield"
+    },
+    "description": "Every 20s: 70% chance to deploy 3 rotating shields that can each block up to 10 shells. Shields last for 10s."
+   },
+   {
+    "color": "red",
+    "names": {
+     "en": "All Out Assault II"
+    },
+    "description": "Activates All Out Assault Ⅱ: Admiral Hipper Class once every 6 times the Main Guns are fired."
+   }
+  ],
+  "limitBreaks": [
+   [
+    "Unlock All Out Assault Ⅰ",
+    "All weapons' efficiency +2%"
+   ],
+   [
+    "Torpedo base +1",
+    "Torpedo preload +1",
+    "All weapons' efficiency +3%"
+   ],
+   [
+    "Improve All Out Assault",
+    "All weapons' efficiency +5%"
+   ]
+  ],
+  "construction": {
+   "availableIn": {
+    "light": false,
+    "heavy": true,
+    "aviation": false,
+    "limited": false,
+    "exchange": false
+   }
+  },
+  "scrapValue": {
+   "coin": 2195,
+   "oil": 0,
+   "medal": 10
+  },
+  "fleetTech": {
+   "techPoints": {
+    "collection": 28,
+    "maxLimitBreak": 56,
+    "maxLevel": 42,
+    "total": 126
+   },
+   "statsBonus": {
+    "collection": {
+     "stat": "health",
+     "bonus": 1,
+     "applicable": [
+      "Heavy Cruiser",
+      "Monitor",
+      "Large Cruiser "
+     ]
+    },
+    "maxLevel": {
+     "stat": "health",
+     "bonus": 1,
+     "applicable": [
+      "Heavy Cruiser",
+      "Monitor",
+      "Large Cruiser "
+     ]
+    }
+   }
+  },
+  "obtainedFrom": {
+   "obtainedFrom": "Requisition (random chance)"
+  },
+  "retrofit": false
+ }
+}

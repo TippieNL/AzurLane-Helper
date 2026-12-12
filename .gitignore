@@ -1,0 +1,30 @@
+# Local configuration with database credentials: never commit.
+backend/config/config.php
+
+# Runtime state
+backend/storage/install.lock
+backend/storage/logs/*
+!backend/storage/logs/.gitkeep
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Android build output and machine-specific files
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+*.apk
+*.aab
+*.idsig
+
+# Signing keys: never commit (release signing reads them from environment variables).
+*.jks
+*.keystore
+*.p12
